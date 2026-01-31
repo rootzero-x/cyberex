@@ -1,0 +1,99 @@
+/* // src/index.css */
+/* Custom Font Imports */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Smooth Global Transitions */
+* {
+  @apply transition-colors duration-300;
+}
+
+/* Light Mode Overrides */
+:root:not(.dark) {
+  color-scheme: light;
+}
+
+:root:not(.dark) body {
+  @apply bg-gray-50 text-gray-900;
+}
+
+/* Dark Mode (default) */
+.dark {
+  color-scheme: dark;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-black dark:bg-cyber-black;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-cyber-primary rounded-full;
+}
+
+/* Base Styles */
+@layer base {
+  body {
+    @apply font-sans bg-white text-gray-900 dark:bg-cyber-black dark:text-white antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display text-gray-900 dark:text-white;
+  }
+}
+
+/* Component Styles */
+@layer components {
+  .glass-panel {
+    @apply bg-white/90 dark:bg-white/5 backdrop-blur-sm border border-gray-200 dark:border-white/10 rounded-lg shadow-lg;
+  }
+
+  .cyber-button {
+    @apply px-6 py-3 bg-cyber-primary text-black font-bold uppercase tracking-wider rounded-lg hover:shadow-neon-blue transition-all relative overflow-hidden;
+  }
+
+  .cyber-button-outline {
+    @apply px-6 py-3 bg-transparent text-cyber-primary border-2 border-cyber-primary font-bold uppercase tracking-wider rounded-lg hover:bg-cyber-primary hover:text-black transition-all;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl font-display font-bold mb-4 text-gray-900 dark:text-white;
+  }
+
+  .section-subtitle {
+    @apply text-lg text-gray-600 dark:text-gray-400 max-w-2xl;
+  }
+}
+
+/* Custom Utilities */
+@layer utilities {
+  .bg-cyber-grid {
+    background-image:
+      linear-gradient(rgba(0, 240, 255, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 240, 255, 0.1) 1px, transparent 1px);
+  }
+
+  .shadow-neon-blue {
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+  }
+
+  .shadow-neon-green {
+    box-shadow: 0 0 20px rgba(0, 255, 148, 0.5);
+  }
+
+  .text-gradient-primary {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-cyber-primary to-cyber-secondary;
+  }
+}
